@@ -29,6 +29,7 @@ For this, you either need a session id or a password.
 ```python
 import scratchcommunication
 session = scratchcommunication.Session("YOUR_USERNAME", session_id="YOUR_SESSIONID")
+# You can also supply your XToken if it cannot be found using xtoken="YOUR_XTOKEN
 ```
 
 If you log in using your session id, you may not need your to supply your username.
@@ -41,6 +42,26 @@ session = scratchcommunication.Session.login("YOUR_USERNAME", "YOUR_PASSWORD")
 ```
 
 I recommend using your session id instead of your password. 
+
+## Login from browser
+
+This will login using cookies from your browser. It only works if you have that browser installed and if you are logged in.
+
+```python
+import scratchcommunication
+session = scratchcommunication.Session.from_browser(scratchcommunication.ANY)
+```
+
+You can choose from these browsers:
+
+FIREFOX
+CHROME
+EDGE
+SAFARI
+CHROMIUM
+EDGE_DEV
+VIVALDI
+ANY
 
 ## Access account data
 
@@ -360,7 +381,7 @@ After you have generated your keys, you will want to store and load them. For st
 print(keys.keys)
 ```
 
-When you have stored the three integers displayed, you just need to load them whenever you start your cloud socket and put two of them in your project. **Never** reveal all of the keys unless you want to regenerate them.
+When you have stored the three integers displayed, you just need to load them whenever you start your cloud socket and put two of them in your project. **Never** reveal all of the keys.
 
 ```python
 keys = scratchcommunication.security.RSAKeys((value_1, value_2, value_3))
